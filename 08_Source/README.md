@@ -8,12 +8,14 @@ Kebutuhan: PHP 8.3+, Composer, MySQL (XAMPP).
 
 1. Buat database MySQL bernama `siklinik`.
 2. Salin `.env.example` menjadi `.env`, lalu sesuaikan bagian `DB_`.
-3. Jalankan:
+3. Jalankan perintah berikut:
 
-   composer install
-   php artisan key:generate
-   php artisan migrate
-   php artisan serve
+```bash
+composer install
+php artisan key:generate
+php artisan migrate
+php artisan serve
+```
 
 4. Buka http://127.0.0.1:8000
 
