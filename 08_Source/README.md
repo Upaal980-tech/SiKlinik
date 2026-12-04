@@ -1,40 +1,27 @@
-# SiKlinik – Source Code (08_Source)
+# SiKlinik (Klinik Digital)
 
-Sistem informasi klinik multi-tenant (Kelompok 5 – Klinik Digital, Kelas R001).
+Aplikasi sistem informasi klinik. Backend Laravel, database MySQL, frontend HTML/CSS/JavaScript.
 
-Disusun oleh: M. Naufal Ulul Albab (Programmer)
+## Menjalankan di lokal
 
-## Tech stack
-- Backend: Node.js + Express
-- Database: PostgreSQL (driver `pg`)
-- Frontend: HTML, CSS, JavaScript (folder `public/`)
+Kebutuhan: PHP 8.3+, Composer, MySQL (XAMPP).
 
-## Cara menjalankan di lokal
-1. Pasang Node.js (v18 ke atas) dan PostgreSQL (v14 ke atas).
-2. Buat database kosong bernama `siklinik` di PostgreSQL.
-3. Salin `.env.example` menjadi `.env`, lalu isi `DB_PASSWORD` sesuai password PostgreSQL kamu.
-4. Install dependensi:
-   ```
-   npm install
-   ```
-5. Jalankan server:
-   ```
-   npm start
-   ```
-6. Buka http://localhost:3000
+1. Buat database MySQL bernama `siklinik`.
+2. Salin `.env.example` menjadi `.env`, lalu sesuaikan bagian `DB_`.
+3. Jalankan:
 
-## Struktur folder
-```
-08_Source/
-├── server.js        # server Express + endpoint API
-├── db.js            # koneksi PostgreSQL
-├── public/          # frontend (index.html, app.js, style.css)
-├── legacy/          # skrip migrasi lama dari SQLite
-├── .env.example     # contoh konfigurasi (tanpa password asli)
-└── package.json
-```
+   composer install
+   php artisan key:generate
+   php artisan migrate
+   php artisan serve
 
-## Branch
-- `main`: versi stabil
-- `dev`: integrasi
-- `feature/...`: pekerjaan per fitur, digabung ke `dev` lewat pull request
+4. Buka http://127.0.0.1:8000
+
+## Akun demo
+
+Kode klinik `terpadu`, username `pendaftaran`, password `siklinik123`, kode MFA `123456`.
+
+## Catatan
+
+Versi awal memakai Node.js + PostgreSQL (disimpan di folder `legacy`). Versi tersebut
+digantikan oleh Laravel + MySQL sesuai ketentuan tugas.

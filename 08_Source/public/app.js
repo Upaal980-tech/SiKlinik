@@ -92,8 +92,8 @@ function login(){const k=$("#lk").value.trim().toLowerCase(),u=$("#lu").value.tr
  S.mfa=a;render()}
 function mfa(){if($("#lc").value.trim()!=="123456")return err("Kode MFA salah.");const a=S.mfa;S.mfa=0;enter(a)}
 function quick(r){const a=D.akun.find(x=>x.t==="terpadu"&&x.r===r&&x.on);if(a)enter(a);else toast("Tidak ada akun aktif untuk peran ini")}
-function enter(a){U=a;V=R[a.r][0][0];S={};lg("login","akun",a.id);save();render()}
-function out(){lg("logout","akun",U.id);save();U=null;S={};closeM();render()}
+function enter(a){U=a;V=R[a.r][0][0];S={};try{sessionStorage.setItem("siklinik.uid",a.id)}catch(e){}lg("login","akun",a.id);save();render()}
+function out(){lg("logout","akun",U.id);try{sessionStorage.removeItem("siklinik.uid")}catch(e){}save();U=null;S={};closeM();render()}
 function go(m){V=m;S={};render()}
 let _cb=null;function ask(msg,fn){_cb=fn;modal("Konfirmasi",`<p style="margin:0 0 18px">${msg}</p><div style="display:flex;gap:10px"><button class="btn" style="flex:1" onclick="closeM()">Batal</button><button class="btn p" style="flex:1" onclick="_cb&&_cb()">Ya, lanjutkan</button></div>`)}
 function resetDemo(){ask("Hapus semua data demo dan kembalikan ke awal?",()=>{try{localStorage.removeItem(K)}catch(e){}location.reload()})}
@@ -112,6 +112,7 @@ function render(){
  if(!U){app.innerHTML=loginHTML();return}
  const pf=U.t==="siklinik"?"admin":U.t,kn=U.t==="siklinik"?"Tim SiKlinik":(D.klinik.find(c=>c.c===U.t)||{}).n;
  if(!VW[V])V=R[U.r][0][0];
+ try{sessionStorage.setItem("siklinik.v",V)}catch(e){}
  app.innerHTML=`<div class="shell"><aside><div class="brand"><b class="lm">${ic("pulse",24)}</b><div><b>SiKlinik</b><small>SISTEM KLINIK</small></div></div><div class="pc"><small>${U.t==="siklinik"?"PORTAL ADMIN":"PORTAL KLINIK"}</small><b>${esc(kn)}</b><span class="mono">${pf}.siklinik.id</span></div><nav>${R[U.r].map(m=>`<button class="nv ${m[0]===V?"on":""}" onclick="go('${m[0]}')">${ic(m[1],20)}${m[0]}</button>`).join("")}</nav><div class="sec">${ic("shield",16)}Sesi terenkripsi · MFA aktif</div></aside><div class="mn"><header class="tb"><span class="dot"></span><span class="mono">${pf}.siklinik.id</span><div class="tr"><div class="us"><b>${esc(U.n)}</b><span class="rl ${U.r}">${RL[U.r]}</span></div><button class="btn" onclick="out()">${ic("out",16)}Keluar</button></div></header><main>${alerts()}${VW[V]()}</main></div></div>`;
  if($("#rows")&&!$("#rows").children.length)addRow();
 }
@@ -363,6 +364,7 @@ async function initApp() {
     }
     
     // Render aplikasi setelah data siap
+    try{const id=sessionStorage.getItem("siklinik.uid");const a=id&&D.akun.find(x=>x.id==id&&x.on);if(a){U=a;V=R[a.r][0][0];const v=sessionStorage.getItem("siklinik.v");if(v&&VW[v]&&R[a.r].some(m=>m[0]===v))V=v}}catch(e){}
     render();
 }
 
