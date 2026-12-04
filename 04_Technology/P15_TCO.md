@@ -45,8 +45,6 @@ Arsitektur infrastruktur SiKlinik menggunakan pendekatan aplikasi dan database t
 | CDN, DNS, dan SSL | Cloudflare |
 | Monitoring | UptimeRobot |
 
-**Catatan teknis:** Deployment Laravel pada Vercel memerlukan konfigurasi PHP runtime atau container yang sesuai. Runtime PHP komunitas bukan runtime resmi yang didukung langsung oleh Vercel. Karena itu, kelayakan deployment harus diuji terlebih dahulu sebelum digunakan sebagai infrastruktur produksi.
-
 ---
 
 ## 2. Skenario A · Akademik / Gratis (Fase UAT P15)
@@ -71,8 +69,6 @@ Skenario ini digunakan untuk pengembangan, demonstrasi akademik, dan *User Accep
 - Backup dan pemulihan data memiliki keterbatasan sesuai layanan yang digunakan.
 - Kuota WhatsApp API terbatas.
 - Tidak disarankan untuk menyimpan data pasien produksi tanpa pengamanan, kontrol akses, dan mekanisme backup yang memadai.
-
-**Kesimpulan:** Skenario A cukup untuk demonstrasi akademik dan pengujian awal, tetapi bukan pilihan untuk operasional komersial.
 
 ---
 
