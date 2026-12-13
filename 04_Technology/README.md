@@ -17,6 +17,6 @@ Folder ini memuat seluruh artefak keputusan teknologi, topologi jaringan, dan pe
    Analisis Total Cost of Ownership (TCO) untuk 12 bulan ke depan, berfokus pada penggunaan Railway (sebagai *All-in-One PaaS*) sebagai opsi paling efisien dibandingkan VPS manual.
 
 ## Catatan Teknis
-- **Stack Teknologi:** PHP 8.x, Laravel Framework, MySQL.
+- **Stack Teknologi:** PHP 8.4.28, Laravel Framework, MySQL.
 - **Hosting Target (P14):** Railway (PaaS) dengan domain `*.up.railway.app`.
 - **Strategi Rilis:** Kami menerapkan CI/CD (Continuous Integration / Continuous Deployment) dengan menghubungkan repositori GitHub langsung ke Railway. Setiap perubahan pada branch `main` akan otomatis memicu proses *build* dan *deploy*.
