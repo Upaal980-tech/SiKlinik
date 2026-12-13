@@ -6,7 +6,6 @@
 **Framework:** Laravel  
 **PHP Version:** 8.4.28  
 **Database:** Railway MySQL  
-**Rujukan:** P13-Hosting-Options.md, P15-TCO-Siklinik.md
 
 ---
 
