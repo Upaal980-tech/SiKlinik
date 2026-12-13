@@ -1,0 +1,27 @@
+name: P15 Scheduled Backup
+
+on:
+  schedule:
+    - cron: '0 19 * * *' # Jalan tiap jam 19:00 UTC (02:00 WIB)
+  workflow_dispatch: # Tombol untuk jalankan manual
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Install MySQL Client
+        run: sudo apt-get install -y mysql-client
+
+      - name: Backup Database
+        run: |
+          mysqldump -h ${{ secrets.DB_HOST }} -P ${{ secrets.DB_PORT }} -u ${{ secrets.DB_USER }} -p${{ secrets.DB_PASSWORD }} ${{ secrets.DB_NAME }} > siklinik_backup.sql
+
+      - name: Upload Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: siklinik-backup-${{ github.run_number }}
+          path: siklinik_backup.sql
+          retention-days: 7
